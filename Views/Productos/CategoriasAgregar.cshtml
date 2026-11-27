@@ -1,0 +1,10 @@
+@model ProductoCategoria
+@{ ViewData["Title"] = "Agregar categoría"; }
+<h2>Agregar categoría a @(Model.Producto?.Titulo)</h2>
+<form asp-action="CategoriasAgregar" asp-route-id="@(Model.Producto?.ProductoId)" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <label asp-for="CategoriaId" class="form-label"></label>
+    <select asp-for="CategoriaId" asp-items="ViewBag.Categoria" class="form-select mb-3" required><option value="">Selecciona una categoría</option></select>
+    <button type="submit" class="btn btn-primary">Agregar</button>
+    <a asp-action="Categorias" asp-route-id="@(Model.Producto?.ProductoId)" class="btn btn-outline-secondary">Cancelar</a>
+</form>

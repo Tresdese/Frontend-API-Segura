@@ -1,0 +1,7 @@
+@model Producto
+@{ ViewData["Title"] = "Categorías del producto"; }
+<h2>Categorías del producto</h2>
+<partial name="_CardPartial" model="Model" />
+<a asp-action="CategoriasAgregar" asp-route-id="@Model.ProductoId" class="btn btn-primary mb-3">Agregar categoría</a>
+<partial name="_CategoriasListadoPartial" model="Model" />
+<a asp-action="Index" class="btn btn-outline-secondary">Regresar</a>

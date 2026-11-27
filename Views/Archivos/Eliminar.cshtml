@@ -1,0 +1,10 @@
+@model Archivo
+@{ ViewData["Title"] = "Archivos - Eliminar"; }
+<h2 class="text-center">Archivos <small class="text-body-secondary">Eliminar</small></h2>
+<partial name="_DetallePartial" model="Model" />
+<form asp-action="Eliminar" asp-route-id="@Model.ArchivoId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <p>¿Deseas eliminar este elemento?</p>
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

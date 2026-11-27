@@ -1,0 +1,10 @@
+@model Producto
+<table class="table table-striped table-bordered">
+    <thead><tr><th>Id</th><th>Nombre</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model.Categorias ?? Array.Empty<Categoria>())
+    {
+        <tr><td>@item.CategoriaId</td><td>@item.Nombre</td><td><a asp-action="CategoriasRemover" asp-route-id="@Model.ProductoId" asp-route-categoriaid="@item.CategoriaId" class="btn btn-sm btn-outline-danger">Remover</a></td></tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,12 @@
+<div class="navbar-nav align-items-lg-center gap-2">
+    <button id="tema" type="button" class="btn btn-sm btn-outline-secondary" aria-label="Cambiar tema"><i class="bi bi-moon-stars"></i></button>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="nav-link" asp-controller="Perfil" asp-action="Index">Hola, @User.Identity.Name</a>
+        <form asp-controller="Auth" asp-action="Salir" method="post"><button class="btn btn-link nav-link" type="submit">Salir</button></form>
+    }
+    else
+    {
+        <a class="nav-link" asp-controller="Auth" asp-action="Index">Iniciar sesión</a>
+    }
+</div>

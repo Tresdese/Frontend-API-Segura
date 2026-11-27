@@ -1,0 +1,12 @@
+@model Producto
+<div class="card h-100">
+    @if (Model.ArchivoId is not null)
+    {
+        <img src="@(ViewBag.Url)/api/archivos/@Model.ArchivoId" class="card-img-top p-2" style="height:180px;object-fit:contain" alt="@Model.Titulo" />
+    }
+    <div class="card-body">
+        <h5>@Model.Titulo</h5>
+        <p>@Model.Precio.ToString("C")</p>
+        <a asp-controller="Productos" asp-action="Detalle" asp-route-id="@Model.ProductoId" class="btn btn-primary">Detalle</a>
+    </div>
+</div>

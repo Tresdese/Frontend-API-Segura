@@ -1,0 +1,9 @@
+@model ProductoCategoria
+@{ ViewData["Title"] = "Remover categoría"; }
+<h2>Remover categoría</h2>
+<p>¿Deseas remover @Model.Nombre de @(Model.Producto?.Titulo)?</p>
+<form asp-action="CategoriasRemover" asp-route-id="@(Model.Producto?.ProductoId)" asp-route-categoriaid="@Model.CategoriaId" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <button type="submit" class="btn btn-danger">Remover</button>
+    <a asp-action="Categorias" asp-route-id="@(Model.Producto?.ProductoId)" class="btn btn-outline-secondary">Cancelar</a>
+</form>

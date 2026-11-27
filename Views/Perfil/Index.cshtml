@@ -1,0 +1,9 @@
+@model AuthUser
+@{ ViewData["Title"] = "Perfil"; }
+<h2>Perfil</h2>
+<div class="card"><div class="card-body">
+    <p><strong>Correo:</strong> @Model.Email</p>
+    <p><strong>Nombre:</strong> @Model.Nombre</p>
+    <p><strong>Rol:</strong> @Model.Rol</p>
+    <p><strong>Tiempo restante:</strong> @ViewBag.TimeRemaining</p>
+</div></div>

@@ -1,0 +1,11 @@
+html[data-bs-theme="light"] { --mercadolibre-bg: #ffe600; }
+html[data-bs-theme="dark"] { --mercadolibre-bg: var(--bs-tertiary-bg); }
+body { min-height: 100vh; background-color: var(--bs-tertiary-bg); }
+.bg-mercadolibre { background-color: var(--mercadolibre-bg) !important; }
+.logo { font-weight: 700; }
+.hero { min-height: 280px; color: white; background: #174d98; }
+.hero-1 { background: #314774; }
+.hero-2 { background: #175e66; }
+.hero-3 { background: #503b78; }
+.field-validation-error { color: var(--bs-danger); }
+.input-validation-error { border-color: var(--bs-danger); }

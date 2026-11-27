@@ -1,0 +1,35 @@
+@model List<Categoria>
+@{ ViewData["Title"] = "Categorías"; }
+<h2 class="text-center">Categorías <small class="text-body-secondary">Listado</small></h2>
+
+@if (User.IsInRole("Administrador"))
+{
+    <a asp-action="Crear" class="btn btn-primary mb-3">Agregar nuevo</a>
+}
+<p class="text-end text-body-secondary">Mostrando @Model.Count elementos</p>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">No se encontraron elementos.</div>
+}
+else
+{
+    <div class="table-responsive"><table class="table table-striped table-bordered align-middle">
+        <thead><tr><th>CategoriaId</th><th>Nombre</th><th>Acciones</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr><td>@item.CategoriaId</td><td>@item.Nombre</td><td>
+                <a asp-action="Detalle" asp-route-id="@item.CategoriaId" class="btn btn-sm btn-outline-secondary">Detalle</a>
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a asp-action="Editar" asp-route-id="@item.CategoriaId" class="btn btn-sm btn-outline-primary">Editar</a>
+                @if (!item.Protegida)
+                {
+                    <a asp-action="Eliminar" asp-route-id="@item.CategoriaId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                }
+                }
+            </td></tr>
+        }
+        </tbody>
+    </table></div>
+}

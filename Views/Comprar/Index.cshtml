@@ -1,0 +1,13 @@
+@model List<Producto>
+@{ ViewData["Title"] = "Comprar"; }
+<h2>Comprar</h2>
+<form method="get" asp-action="Index" class="d-flex gap-2 mb-3">
+    <input name="s" value="@ViewBag.Search" class="form-control" placeholder="Buscar por título" />
+    <button class="btn btn-primary">Buscar</button>
+</form>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col"><partial name="_CardPartial" model="item" /></div>
+    }
+</div>

@@ -1,0 +1,39 @@
+@model List<Producto>
+@{ ViewData["Title"] = "Productos"; }
+<h2 class="text-center">Productos <small class="text-body-secondary">Listado</small></h2>
+<form asp-action="Index" method="get" class="d-flex gap-2 mb-3" style="max-width: 400px">
+    <input name="s" value="@ViewBag.Search" class="form-control" placeholder="Buscar por título" />
+    <button class="btn btn-primary">Buscar</button>
+</form>
+@if (User.IsInRole("Administrador"))
+{
+    <a asp-action="Crear" class="btn btn-primary mb-3">Agregar nuevo</a>
+}
+<p class="text-end text-body-secondary">Mostrando @Model.Count elementos</p>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">No se encontraron elementos.</div>
+}
+else
+{
+    <div class="table-responsive"><table class="table table-striped table-bordered align-middle">
+        <thead><tr><th>Portada</th><th>ProductoId</th><th>Titulo</th><th>Precio</th><th>Acciones</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr><td>@if (item.ArchivoId is not null) { <img src="@(ViewBag.Url)/api/archivos/@item.ArchivoId" alt="Portada" style="width:70px;max-height:70px;object-fit:contain" /> }</td><td>@item.ProductoId</td><td>@item.Titulo</td><td>@item.Precio</td><td>
+                <a asp-action="Detalle" asp-route-id="@item.ProductoId" class="btn btn-sm btn-outline-secondary">Detalle</a>
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a asp-action="Editar" asp-route-id="@item.ProductoId" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a asp-action="Categorias" asp-route-id="@item.ProductoId" class="btn btn-sm btn-outline-secondary">Categorías</a>
+                @if (!item.Protegida)
+                {
+                    <a asp-action="Eliminar" asp-route-id="@item.ProductoId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                }
+                }
+            </td></tr>
+        }
+        </tbody>
+    </table></div>
+}

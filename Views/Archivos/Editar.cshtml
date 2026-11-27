@@ -1,0 +1,22 @@
+@model Upload
+@{ ViewData["Title"] = "Archivos - Editar"; }
+<h2 class="text-center">Archivos <small class="text-body-secondary">Editar</small></h2>
+<form asp-action="Editar" asp-route-id="@Model.ArchivoId" method="post" enctype="multipart/form-data" class="card card-body">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="ArchivoId" type="hidden" />
+    <div class="mb-3">
+        <label asp-for="Portada" class="form-label"></label>
+        <input asp-for="Portada" type="file" accept=".jpg,.jpeg" class="form-control" />
+        <div class="form-text">JPG, máximo 100 KB.</div>
+        <img id="vistaPortada" class="img-thumbnail mt-2" style="max-height: 180px" hidden alt="Portada" />
+        <span asp-validation-for="Portada" class="text-danger"></span>
+    </div>
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/portada.js"></script>
+}
